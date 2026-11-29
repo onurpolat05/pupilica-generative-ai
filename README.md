@@ -7,7 +7,8 @@ Hesap açman ya da bir şey kurman gerekmiyor; dosyaları tarayıcıda açıp ko
 | Klasör | İçinde |
 |--------|--------|
 | `01-oturum/` | 1. dersin sunumu (PDF) |
-| `02-oturum/` | Promptlar ve kurgusal ders notu (Tüketici Davranışı, 7. hafta) |
+| `02-oturum/` | 2. dersin sunumu (PDF), promptlar ve kurgusal ders notu (Tüketici Davranışı, 7. hafta) |
+| `03-oturum/` | Promptlar, grafik-kontrol becerisinin metni, grafiğin telefon fotoğrafı ve lejant kırpması |
 
 Diğer derslerin klasörleri ders günü eklenir.
 
