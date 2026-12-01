@@ -8,10 +8,9 @@ Hesap açman ya da bir şey kurman gerekmiyor; dosyaları tarayıcıda açıp ko
 |--------|--------|
 | `01-oturum/` | 1. dersin sunumu (PDF) |
 | `02-oturum/` | 2. dersin sunumu (PDF), promptlar ve kurgusal ders notu (Tüketici Davranışı, 7. hafta) |
-| `03-oturum/` | Promptlar, grafik-kontrol becerisinin metni, grafiğin telefon fotoğrafı ve lejant kırpması |
+| `03-oturum/` | 3. dersin sunumu (PDF), promptlar, grafik-kontrol becerisinin metni, grafiğin telefon fotoğrafı ve lejant kırpması |
+| `04-oturum/` | Derste kurduğumuz ajanın içe aktarılabilir hâli (`elif-asistan.json`) ve kendi hesabında kurmak için adım adım rehber |
 
-Diğer derslerin klasörleri ders günü eklenir.
-
-Kullanılan araçların hepsi ücretsiz: Google AI Studio, Gemini, Gemini Notebook. Google Cloud Console'a girme, kart bağlama.
+Kullanılan araçların hepsi ücretsiz: Google AI Studio, Gemini, Gemini Notebook; 4. derste n8n’in 14 günlük deneme sürümü. Google Cloud Console'a girme, kart bağlama.
 
 Eğitmen: Onur Polat · [linkedin.com/in/onurpolat05](https://www.linkedin.com/in/onurpolat05)

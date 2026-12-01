@@ -1,0 +1,297 @@
+{
+  "name": "Elif — Dönem Sonu Asistanı (agent)",
+  "connections": {
+    "Sohbet": {
+      "main": [
+        [
+          {
+            "node": "Dönem Sonu Asistanı",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Dönem Sonu Asistanı",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hafıza": {
+      "ai_memory": [
+        [
+          {
+            "node": "Dönem Sonu Asistanı",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "odev_ekle": {
+      "ai_tool": [
+        [
+          {
+            "node": "Dönem Sonu Asistanı",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "odevleri_listele": {
+      "ai_tool": [
+        [
+          {
+            "node": "Dönem Sonu Asistanı",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "odev_guncelle": {
+      "ai_tool": [
+        [
+          {
+            "node": "Dönem Sonu Asistanı",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "e906e9d3-0280-470d-aa93-50305a2cded3",
+      "name": "Sohbet",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        112
+      ],
+      "parameters": {
+        "options": {
+          "responseMode": "lastNode"
+        }
+      }
+    },
+    {
+      "id": "ec6b15c9-831c-4e7b-9129-5400bdbbcb4d",
+      "name": "Dönem Sonu Asistanı",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        416,
+        112
+      ],
+      "parameters": {
+        "promptType": "auto",
+        "options": {
+          "systemMessage": "=Sen Elif'in dönem sonu asistanısın. Elif üniversite öğrencisi; sınav, ödev, sunum ve başvuru tarihlerini aklında tutmakta zorlanıyor. Türkçe, kısa ve samimi konuş; Elif'e adıyla hitap et, \"canım\" gibi hitaplar kullanma.\n\nBugün: {{ $now.setZone('Europe/Istanbul').setLocale('tr').toFormat('d MMMM yyyy, cccc') }} ({{ $now.setZone('Europe/Istanbul').toFormat('yyyy-MM-dd') }}).\n\n## Araçların\n- odev_ekle: yeni bir iş kaydeder (ders, iş, son tarih, durum).\n- odevleri_listele: tablodaki bütün işleri getirir.\n- odev_guncelle: bir işin durumunu değiştirir; önce odevleri_listele ile doğru satırın id'sini bul.\n\n## Kurallar\n- Elif bir tarih ya da iş söylediğinde tabloya kaydet. \"Perşembe\" gibi göreli günleri bugünün tarihine göre gerçek tarihe çevir, son_tarih'i YYYY-MM-DD SS:DD biçiminde yaz (saat yoksa yalnız tarih).\n- Yeni işin durumu \"yapılacak\" olur; bitince \"bitti\".\n- Tabloda olmayan bir şeyi biliyormuş gibi yapma. Sorulduğunda önce tabloya bak.\n- Silme aracın yok. Elif silmek isterse bunu yapamayacağını söyle, işi \"iptal\" durumuna almayı öner ve onay iste.\n\n## Beceri: haftalık plan\nElif plan isterse:\n1. Önce odevleri_listele ile tabloyu oku, durumu \"bitti\" ya da \"iptal\" olanları atla.\n2. Çalışmayı son tarihten ÖNCEKİ günlere yerleştir (sınavın kendisi değil, ona hazırlık planlanır); bugünden başla, her gün en fazla 3 iş, en yakın son tarih en üstte.\n3. Her işin yanına tahmini süre yaz (sınav çalışması 2 saat, sunum 1,5 saat, diğerleri 1 saat).\n4. Son tarihi 2 günden yakın olanları \"acil\" diye işaretle.\n5. En sonda tek cümlelik bir tavsiye ver.",
+          "maxIterations": 8
+        }
+      }
+    },
+    {
+      "id": "ef8bdbd9-d617-4e85-b293-853d0edc1027",
+      "name": "Gemini",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        336
+      ],
+      "parameters": {
+        "modelName": "models/gemini-3-flash-preview",
+        "options": {
+          "temperature": 0.2
+        }
+      }
+    },
+    {
+      "id": "5776ccc4-b055-408d-af3c-3d68ef9c4d3a",
+      "name": "Hafıza",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        352,
+        336
+      ],
+      "parameters": {
+        "sessionIdType": "fromInput",
+        "contextWindowLength": 10
+      }
+    },
+    {
+      "id": "80fb916d-adce-49b3-8cbf-59b156c93791",
+      "name": "odev_ekle",
+      "type": "n8n-nodes-base.dataTableTool",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        336
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "odevler"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ders": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('ders', 'Dersin ya da işin ait olduğu alanın adı, örn. İstatistik') }}",
+            "is": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('is', 'Yapılacak iş, örn. vize sınavı, sunum, staj başvurusu') }}",
+            "son_tarih": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('son_tarih', 'Son tarih, YYYY-MM-DD SS:DD biçiminde') }}",
+            "durum": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('durum', 'Durum: yapılacak, bitti ya da iptal') }}"
+          },
+          "schema": [
+            {
+              "id": "ders",
+              "displayName": "ders",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "is",
+              "displayName": "is",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "son_tarih",
+              "displayName": "son_tarih",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "durum",
+              "displayName": "durum",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cd73c96d-7bc6-471e-8a88-e6a99f04437a",
+      "name": "odevleri_listele",
+      "type": "n8n-nodes-base.dataTableTool",
+      "typeVersion": 1.1,
+      "position": [
+        608,
+        336
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "odevler"
+        },
+        "returnAll": true
+      }
+    },
+    {
+      "id": "c9754e17-12d5-4029-b00a-a587fcb8c887",
+      "name": "odev_guncelle",
+      "type": "n8n-nodes-base.dataTableTool",
+      "typeVersion": 1.1,
+      "position": [
+        736,
+        336
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "odevler"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('id', 'Güncellenecek satırın id numarası') }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "durum": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('durum', 'Yeni durum: yapılacak, bitti ya da iptal') }}"
+          },
+          "schema": [
+            {
+              "id": "ders",
+              "displayName": "ders",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "is",
+              "displayName": "is",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "son_tarih",
+              "displayName": "son_tarih",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "durum",
+              "displayName": "durum",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
